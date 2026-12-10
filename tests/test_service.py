@@ -45,3 +45,7 @@ def test_search_umbrella_count(sample_db):
     assert len(result["data"]["items"]) == 2
 
 # ---------------- 第二輪：邊界與錯誤情況 ----------------
+
+# W12 第一輪
+def test_w12_count_waiting(sample_db):
+    assert service.count_waiting(sample_db) == 3
