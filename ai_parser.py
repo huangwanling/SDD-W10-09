@@ -91,3 +91,5 @@ def parse_reply(reply, user_text):
 def parse_message(user_text, ask_fn):
     """一句話 → 問 AI → 整理成欄位。"""
     return parse_reply(ask_fn(user_text), user_text)
+
+
