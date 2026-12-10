@@ -6,6 +6,7 @@
 import pytest
 import repository
 import service
+import conftest
 
 
 # ---------------- 範例（老師提供）----------------
