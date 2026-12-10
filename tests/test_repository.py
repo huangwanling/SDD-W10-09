@@ -21,3 +21,21 @@ def test_get_item_not_found_returns_none(db):
 
 
 # ---------------- 第二輪：邊界與錯誤情況 ----------------
+
+# ---------------- W12 第一輪 ----------------
+def test_w12_category_stats_after_claim(sample_db):
+    repository.mark_claimed(sample_db, 1, "小明")
+    stats = {s["類別"]: s for s in repository.category_stats(sample_db)}
+    assert stats["雨傘"]["總件數"] == 2
+    assert stats["雨傘"]["已認領"] == 1
+    assert stats["雨傘"]["待認領"] == 1
+
+# ---------------- W12 第二輪 ----------------
+@pytest.mark.parametrize("location, expected_ids", [
+    ("圖書館", [1]),
+    ("教室", [3]),
+    ("操場", []),
+])
+def test_w12_find_items_by_location(sample_db, location, expected_ids):
+    items = repository.find_items(sample_db, None, location)
+    assert [it["id"] for it in items] == expected_ids
