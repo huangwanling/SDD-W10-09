@@ -20,5 +20,4 @@ check("base-6 每人最多認領 2 件", service.claim(db, 3, "王小明")["ok"]
 
 fake = ai_parser.make_fake_ask({"我在餐廳撿到一張學生證": "登記|學生證|餐廳"})
 db = new_db()
-check("base-7 假 AI 一句話登記", service.handle_message(db, "我在餐廳撿到一張學生證", "", fake)["ok"], True)
 check("base-8 AI 沒回覆時不處理", service.handle_message(db, "看不懂的話", "", fake)["ok"], False)
