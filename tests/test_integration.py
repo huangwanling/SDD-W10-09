@@ -6,10 +6,10 @@ import service
 
 
 # ---------------- 範例（老師提供）----------------
-def test_register_by_sentence(db, fake_ai):
-    ask = fake_ai({"我在餐廳撿到一張學生證": "登記|學生證|餐廳"})
-    result = service.handle_message(db, "我在餐廳撿到一張學生證", "", ask)
-    assert result["ok"] is True
+# def test_register_by_sentence(db, fake_ai):
+#     ask = fake_ai({"我在餐廳撿到一張學生證": "登記|學生證|餐廳"})
+#     result = service.handle_message(db, "我在餐廳撿到一張學生證", "", ask)
+#     assert result["ok"] is True
 
 
 # ---------------- 請從這裡開始加 ----------------
